@@ -227,67 +227,6 @@ def tool_tts(request: Request, data: SpeechTTSInputModel):
 
         logging.info("====================")
         return output_data
-
-        '''
-        # Google Cloud Platform 서비스 계정 JSON 키 파일 경로
-        key_file = '/Users/daniel/.config/gcloud/application_default_credentials.json'
-
-        # API 요청 URL
-        url = 'https://texttospeech.googleapis.com/v1/text:synthesize'
-
-        # 요청 헤더 설정
-        headers = {
-            'Authorization': 'Bearer ya29.a0AcM612wIjgX7GeAh_I5WhyQ0vcUAoNQJreGfy2KmHhIPmfQF_9kEt_Em_UdLhzrcKyAxnXfiyySuuUxT09gELoRpG4C6Eft0ElhqcoOtsOWm5Dvj-0iEjOG-SgPzk5DYJ5EYoWfhNXizW64PHJ2b69kLi4P3z87nhbPaiYj4FQaCgYKASUSARESFQHGX2MiqKQvOn7z6Ke-I92DR9HO7Q0177',
-            'Content-Type': 'application/json'
-        }
-
-        # 요청 바디 설정
-        body = {
-            'input': {
-                'text': text
-            },
-            'voice': {
-                'languageCode': lang_code,
-                'name': name
-            },
-            'audioConfig': {
-                'audioEncoding': 'MP3'  # 출력 음성 형식 (MP3)
-            }
-        }
-
-        # POST 요청
-        response = requests.post(url, headers=headers, data=json.dumps(body))
-
-        # 응답 처리
-        if response.status_code == 200:
-            # 성공 시
-            if data.output_file_path is not None:
-                with open('data.output_file_path', 'wb') as f:
-                    f.write(response.content)
-                output_data = {
-                    "result": "success",
-                }
-            else:
-                output_data = {
-                    "result": "success",
-                    "text2speech": response.content
-                }
-
-            return output_data
-
-        else:
-            # 실패 시
-            output_data = {
-                "result": "fail",
-                "error_code": STATUS_ERROR,
-                "error_str": response.text
-            }
-
-            logging.info(response.text)
-
-            return output_data
-
-        '''
         
     except ValidationError as e:
         output_data = {
@@ -298,7 +237,6 @@ def tool_tts(request: Request, data: SpeechTTSInputModel):
 
         logging.info("====================")
         return output_data
-
 
 # Speech Chat API 처리
 #
