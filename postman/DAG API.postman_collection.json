@@ -1,0 +1,877 @@
+{
+	"info": {
+		"_postman_id": "5eebba0f-7a45-4ece-a7ca-b2ec2b2cd568",
+		"name": "DAG API",
+		"description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Scripts\" tab**\n\nAdding tests to your requests can help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/fa30ea0a-373d-4545-a668-e7b283cca343/aW1hZ2UucG5n\" alt=\"\" height=\"1530\" width=\"2162\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n    \n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "37479644"
+	},
+	"item": [
+		{
+			"name": "UC-AV-001-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})\r",
+							"pm.test(\"Response must have the status code 200\", function() {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.status.code).to.eql(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"요약해줘.\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-001-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"file_path_list\": [\"c:\\\\Users\\\\user\\\\Desktop\\\\전략품목_보고서_클린뷰티_small.pdf\"],\r\n\t\t\"history\":[\r\n\t\t\t{\r\n\t\t\t\t\"param\": {},\r\n\t\t\t\t\"intent\": \"summary\",\r\n\t\t\t\t\"system_action\": \"no_search_condition\"\r\n\t\t\t}\r\n\t\t]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"touch\",\r\n\t\t\"data\": \"yes\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-001-B3-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"intent\": \"summary\",\r\n\t\"param\": {},\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_0\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-002-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"file_path_list\": [\"c:\\\\Users\\\\user\\\\Desktop\\\\전략품목_보고서_클린뷰티_small.pdf\"]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"요약해줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-002-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"intent\": \"summary\",\r\n\t\"param\": {},\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-003-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"자신의 상황과 목적 명확히 전달하기는 프롬프트 엔지니어링의 가장 중요한 원칙입니다. 사용자는 자신의 경험과 지식을 기반으로 사고하는 경향이 있으나, 이는 '지식의 저주'로 이어질 수 있습니다. 즉, GPT도 자신의 생각을 이미 알고 있다고 가정하고 프롬프트를 작성하는 실수를 범할 수 있습니다. 이러한 실수는 원하는 결과를 얻지 못하게 만들며, AI에 대한 실망감이나 오해를 낳을 수 있습니다. 따라서, AI와의 효율적인 의사소통을 위해 자신의 요구사항을 명확하고 자세히 전달하는 것이 중요합니다. 요약해줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-003-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"intent\": \"summary_in_content\",\r\n\t\"param\": {},\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_3\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-004-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"번역해줘\",\r\n\t\t\"locale\": \"Ko-kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-004-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"history\": [\r\n\t\t\t{\r\n\t\t\t\t\"param\": {},\r\n\t\t\t\t\"intent\": \"translation\",\r\n\t\t\t\t\"system_action\": \"ready_for_content\"\r\n\t\t\t}\r\n\t\t]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"안녕하세요. 오늘 날씨는 어떤가요?\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-004-B3-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"param\": {},\r\n\t\"intent\": \"translation\",\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_0\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-005-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"file_path_list\": [\"c:\\\\Users\\\\user\\\\Desktop\\\\전략품목_보고서_클린뷰티_small.pdf\"]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"번역해줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-006-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"안녕하세요. 오늘 날씨는 어떤가요? 를 번역해줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-006-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"param\": {},\r\n\t\"intent\": \"translation_in_content\",\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_0\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-007-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \" 다크모드 켜\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-008-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \" 전문가 모드 설정하고 AI 마이크 최적화해줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-009-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"5월 11일날 작성한 자소서 찾아줘\",\r\n\t\t\"locale\": \"ko_kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-010-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"어제 받은 보고서에서 글로벌 클린뷰티 시장규모 찾아줘\",\r\n\t\t\"locale\": \"ko-kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-010-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Search Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"file_path_list\": [\"c:\\\\Users\\\\user\\\\Desktop\\\\전략품목_보고서_클린뷰티_small.pdf\"],\r\n\t\t\"history\": [\r\n\t\t\t{\r\n\t\t\t\t\"param\": {\r\n\t\t\t\t\t\"date\": {\r\n\t\t\t\t\t\t\"from\": \"2024-06-03T00:00:00Z\",\r\n\t\t\t\t\t\t\"to\": \"2024-06-04T10:33:07Z\"\r\n\t\t\t\t\t},\r\n\t\t\t\t\t\"keyword\": \"글로벌 클린뷰티 시장규모\"\r\n\t\t\t\t},\r\n\t\t\t\t\"intent\": \"search_answer\",\r\n\t\t\t\t\"system_action\": \"search_file\"\r\n\t\t\t}\r\n\t\t]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"touch\",\r\n\t\t\"data\": \"yes\",\r\n\t\t\"locale\": \"ko-kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-010-B3-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \r\n\t\"intent\": \"search_answer\",\r\n\t\"param\": {\r\n\t\t\"date\": {\r\n\t\t\t\"from\": \"2024-06-03T00:00:00Z\",\r\n\t\t\t\"to\": \"2024-06-04T10:33:07Z\"\r\n\t\t},\r\n\t\t\"keyword\": \"글로벌 클린뷰티 시장규모\"\r\n\t},\r\n\t\"system_action\": \"ready_for_streaming\",\r\n\t\"search_id\": \"doc_2\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/execute/stream"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-011-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {},\r\n\t\"input\": {\r\n\t\t\"type\": \"text\",\r\n\t\t\"data\": \"그램에서 발열이 나 고장난 것 같아\",\r\n\t\t\"locale\": \"ko-kr\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-011-B2-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"context\": {\r\n\t\t\"history\": [\r\n\t\t\t{\r\n\t\t\t\t\"param\": {\r\n\t\t\t\t\t\"keyword\": \"그램에서 발열이 나 고장난 것 같아\"\r\n\t\t\t\t},\r\n\t\t\t\t\"intent\": \"search_answer_in_manual\",\r\n\t\t\t\t\"system_action\": \"search_manual_doc\"\r\n\t\t\t}\r\n\t\t],\r\n\t\t\"doc_list\":[\r\n\t\t\t\"LG 노트북 제공 소프트웨어에서 [배터리 수명 상태]를 확인할 수 있습니다.\\n\\n`22년 4월 출시 이후 노트북은 LG Smart Assistant 앱, `22년 4월 출시 이전 노트북은 LG Control Center 앱에서 [배터리 수명 상태]를 확인할 수 있습니다.\\n\\n이런 원인이 있어요.\\n비정격 전원 어댑터 사용으로 충전이 안 됨.\\n전원 콘센트 또는 노트북 어댑터 연결 단자에 꽉 꽂지 않은 경우 발생.\\n배터리에 문제가 있거나 수명이 다한 경우 발생할 수 있어요.\\n※ 제품 이상으로 발생하는 증상은 간단한 조치로 해결이 어렵습니다. 고객센터(1544-7777)로 문의해 주세요.\\n\\n이렇게 해보세요.\\n해당 모델에 맞는 정격 어댑터인지 확인해 주세요.\\n노트북 바닥면에 표기 된 정격 전압/전류와 어댑터에 표기 된 내용이 일치하는지 확인해 주세요.\\n\\n※ 전력이 높은 90W 또는 60W 어댑터 제공 모델에 전력이 낮은 40W 어댑터를 사용할 경우 충전이 안 되거나 LCD 화면이 깜박거림 등의 문제가 발생할 수 있습니다.\\n\\n바탕화면 좌측 하단의 [시작] 버튼을 마우스 오른쪽 버튼으로 클릭 후 [디스크 관리] 항목을 실행하는 설명이미지\\n※ 전력(W)=전압(V)*전류(A) 입니다. 위 그림의 어댑터는 48W(19*2.53) 용량입니다.\\n\\n전원 어댑터 연결부위를 확인해 주세요.\\n2핀 어댑터인 경우 전원 콘센트와 노트북 연결 부위가 헐겁지 않은지 확인 후 꽉 꽂아주세요.\\n\\n바탕화면 좌측 하단의 [시작] 버튼을 마우스 오른쪽 버튼으로 클릭 후 [디스크 관리] 항목을 실행하는 설명이미지\\n3핀 어댑터인 경우 전원 콘센트, 전원 케이블과 어댑터, 노트북 연결 부위가 헐겁지 않은지 확인 후 꽉 꽂아주세요.\\n\\n바탕화면 좌측 하단의 [시작] 버튼을 마우스 오른쪽 버튼으로 클릭 후 [디스크 관리] 항목을 실행하는 설명이미지\\n※ 정상적으로 잘 연결된 경우 전원 상태 램프에 불이 들어옵니다.\\n대부분 좌측 측면에 표시등이 있으며, 일부 모델들은 전원 버튼 옆에 있습니다.\\n\\n바탕화면 좌측 하단의 [시작] 버튼을 마우스 오른쪽 버튼으로 클릭 후 [디스크 관리] 항목을 실행하는 설명이미지\\n[배터리 수명 상태]를 확인해 주세요.\\n오랜 기간 동안 사용으로 배터리 수명 말기에 충전이 안될 수 있으며 이 경우 배터리 교체가 필요합니다.\\n\\n※ 구형 노트북에서는 해당 프로그램이 동작하지 않습니다.\\n\\n LG Smart Assistant 배터리 수명 상태 확인하기\\n\\n작업 표시줄 검색에서 [ 검색 LG Smart Assistant] 입력한 다음 [ LG Smart Assistant LG Smart Assistant] 앱을 실행해 주세요.\\n[전원 설정] 항목 선택하여 [배터리 수명 상태]를 확인할 수 있습니다.\\n\\n바탕화면 왼쪽 아래 입력창에서 LG Smart Assistant를 검색해 선택\\n LG Control Center 배터리 수명 상태 확인하기\\n\\n작업 표시줄 검색에서 [ 검색 LG Control Center ] 입력한 다음 [ LG Control Center LG Control Center ] 앱을 실행해 주세요.\\n[전원관리 설정] 항목 선택하여 [배터리 수명 상태]를 확인할 수 있습니다.\"\r\n\t\t]\r\n\t},\r\n\t\"input\": {\r\n\t\t\"type\": \"signal\",\r\n\t\t\"data\": \"search_manual_doc\",\r\n\t\t\"locale\": \"Ko-kr\"\r\n\t}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/search"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-012-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"input\": {\r\n\t\t\"type\": \"signal\",\r\n\t\t\"data\": \"inference_stop\",\r\n\t\t\"locale\": \"ko_KR\"\r\n\t}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/stop"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-023-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"input_audio_file_path\": \"audio/audio01.flac\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/speech/stt"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-024-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"input_audio_file_path\": \"audio/audio02.flac\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/speech/stt"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-025-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"text\": \"안녕하세요. 이 오디오 파일은 구글 API를 활용한 음성 합성을 통하여 생성되었습니다. 모두 수고 많으셨습니다. 성공적인 테스트 되길 바랍니다.\",\r\n    \"output_file_path\": \"audio/output.mp3\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/speech/tts"
+			},
+			"response": []
+		},
+		{
+			"name": "UC-AV-026-B1-REQ",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Test Success!!\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"text\": \"안녕하세요. 이 오디오 파일은 구글 API를 활용한 음성 합성을 통하여 생성되었습니다. 모두 수고 많으셨습니다. 성공적인 테스트 되길 바랍니다.\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "localhost:8002/tool/speech/tts"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"key": "base_url",
+			"value": "https://postman-rest-api-learner.glitch.me/"
+		}
+	]
+}

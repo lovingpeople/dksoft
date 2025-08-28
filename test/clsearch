@@ -1,0 +1,15 @@
+#!/bin/bash
+cat $0
+curl -X 'POST' \
+  'http://localhost:8002/tool/search' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+	"context": {
+	},
+	"input": {
+		"type": "text",
+		"data": "안녕하세요. 오늘 날씨가 어떤가요?",
+		"locale": "ko_kr"
+	}
+}'

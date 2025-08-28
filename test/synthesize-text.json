@@ -1,0 +1,13 @@
+{
+    'input':{
+        'text':'구글 TTS API를 활용한 한국어 합성 파일 생성 테스트입니다.'
+    },
+    'voice':{
+        'languageCode':'ko-KR',
+        'name':'ko-KR-Neural2-A',
+        'ssmlGender':'FEMALE'
+    },
+    'audioConfig':{
+        'audioEncoding':'MP3'
+    }
+}

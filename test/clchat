@@ -1,0 +1,10 @@
+#!/bin/bash
+cat $0
+curl -X 'POST' \
+  'http://localhost:8002/tool/speech/chat' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d '{
+	"input_audio_file_path": "audio/audio02.flac",
+	"output_file_path": "audio/output.mp3"
+}'
